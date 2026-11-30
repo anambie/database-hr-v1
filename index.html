@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database HR PT BIE — Sistem Database Karyawan & Dokumen HR</title>
+  <link rel="icon" type="image/png" href="assets/logo-bie.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ====================================================================== -->
+  <!-- LANDING PAGE + LOGIN                                                   -->
+  <!-- ====================================================================== -->
+  <div id="landing-view" class="landing-wrapper">
+    <header class="landing-nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-mark">
+          <img src="assets/logo-bie.png" alt="Logo PT Bumiyasa Indonesia Energi" class="brand-logo-img" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>Database HR PT BIE</strong>
+            <small>Human Resources Portal</small>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <button type="button" class="btn btn-primary btn-sm" id="nav-focus-login">Masuk Portal HR</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="pill-badge">
+              <span class="pulse-dot"></span>
+              Terintegrasi Google Drive &amp; Kontrol Akses Admin HR
+            </div>
+            <h1>
+              Satu Pusat <span class="text-gradient">Database Karyawan</span> Lengkap untuk Divisi HR
+            </h1>
+            <p class="hero-subtitle">
+              Kelola seluruh siklus hidup karyawan secara aman dan terstruktur: identitas &amp; dokumen kependudukan, struktur organisasi, kompensasi khusus Admin, absensi-cuti-lembur, hingga evaluasi kinerja dan pelatihan — semua arsip otomatis tersimpan rapi di Google Drive.
+            </p>
+
+            <div class="hero-highlights">
+              <div class="hero-stat">
+                <strong>6 Modul</strong>
+                <span>Database HR Terpadu</span>
+              </div>
+              <div class="hero-stat">
+                <strong>Google Drive</strong>
+                <span>Arsip Dokumen Otomatis</span>
+              </div>
+              <div class="hero-stat">
+                <strong>RBAC Admin</strong>
+                <span>Proteksi Data Gaji &amp; User</span>
+              </div>
+            </div>
+
+            <div class="hero-connection-bar">
+              <span class="conn-indicator" id="landing-conn-badge">Mode Demo Lokal Aktif</span>
+              <span class="conn-note">Siap dihubungkan ke Google Sheets &amp; Google Drive via Apps Script</span>
+            </div>
+          </div>
+
+          <!-- LOGIN CARD DI LANDING PAGE -->
+          <div class="login-card" id="login-card">
+            <div class="login-card-header">
+              <h2>Masuk ke Portal HR</h2>
+              <p>Akses terbatas untuk tim HR terdaftar berdasarkan email.</p>
+            </div>
+
+            <form id="login-form" class="login-form" autocomplete="on">
+              <div class="form-group">
+                <label for="login-email">Email Tim HR</label>
+                <input type="email" id="login-email" required placeholder="nama@perusahaan.com" autocomplete="username" />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Kata Sandi</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="login-password" required placeholder="Masukkan kata sandi" autocomplete="current-password" />
+                  <button type="button" class="btn-icon-inline" id="toggle-login-password" title="Tampilkan/sembunyikan kata sandi">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="login-error" class="alert-inline alert-danger hidden"></div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
+                Masuk ke Dashboard HR
+              </button>
+            </form>
+
+            <div class="demo-login-box" id="demo-login-box">
+              <div class="demo-login-title">Akses Cepat Uji Coba (Mode Demo Lokal)</div>
+              <div class="demo-account-btns">
+                <button type="button" class="btn-demo" data-demo-email="admin@hrportal.id" data-demo-pass="Admin123!">
+                  <strong>Admin HR</strong>
+                  <span>Akses penuh + Edit Kompensasi + Kelola User</span>
+                </button>
+                <button type="button" class="btn-demo" data-demo-email="staff.hr@hrportal.id" data-demo-pass="Staff123!">
+                  <strong>HR Staff</strong>
+                  <span>Kelola semua karyawan (Modul 03 Kompensasi khusus Site)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-footer-action">
+              <button type="button" class="link-btn" id="btn-open-gas-quick-setup">
+                Konfigurasi URL Google Apps Script (Online Mode)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="container footer-inner">
+        <span>&copy; 2026 Database HR PT BIE — Sistem Database Karyawan Divisi HR</span>
+        <span>Terhubung Google Sheets &amp; Google Drive</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- APLIKASI DASHBOARD HR (SETELAH LOGIN)                                  -->
+  <!-- ====================================================================== -->
+  <div id="app-view" class="app-shell hidden">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-stack">
+          <div class="sidebar-logo-wrap">
+            <img src="assets/logo-bie-white.png" alt="Logo PT Bumiyasa Indonesia Energi" class="sidebar-logo-img" />
+          </div>
+          <div class="sidebar-brand-caption">
+            <strong>Database HR PT BIE</strong>
+            <small>Human Resources System</small>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Tutup menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Menu Utama</div>
+        <button type="button" class="sidebar-link active" data-route="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="sidebar-link" data-route="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Database Karyawan</span>
+        </button>
+        <button type="button" class="sidebar-link" data-route="overtimeRecap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Rekap Lembur</span>
+        </button>
+        <button type="button" class="sidebar-link" data-route="documents">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Dokumen Google Drive</span>
+        </button>
+        <button type="button" class="sidebar-link" data-route="master">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Master Data</span>
+        </button>
+
+        <div class="nav-group-label admin-only-block" id="admin-nav-group">Administrasi (Admin)</div>
+        <button type="button" class="sidebar-link admin-only-block" data-route="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Manajemen User HR</span>
+        </button>
+        <button type="button" class="sidebar-link admin-only-block" data-route="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Koneksi Google Drive</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill" id="sidebar-storage-pill">
+          <span class="dot"></span>
+          <span id="sidebar-storage-text">Mode Demo Lokal</span>
+        </div>
+        <div class="user-profile-mini">
+          <div class="avatar-circle" id="sidebar-user-avatar">AD</div>
+          <div class="user-mini-info">
+            <strong id="sidebar-user-name">Admin HR</strong>
+            <small id="sidebar-user-role">Admin</small>
+          </div>
+          <button type="button" class="btn-logout-icon" id="btn-logout" title="Keluar / Logout">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="topbar-title">Dashboard HR</h1>
+            <p id="topbar-subtitle">Ringkasan data karyawan, status kontrak, dan arsip dokumen</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-sync-data" title="Segarkan data">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Sinkronkan</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-topbar-add-employee">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Tambah Karyawan</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="main-content">
+        <!-- Konten halaman dirender dinamis oleh js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL & DRAWER CONTAINER                                               -->
+  <!-- ====================================================================== -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Judul Modal</h3>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- GLOBAL LOADING OVERLAY -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <span id="loading-text">Memproses data...</span>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
